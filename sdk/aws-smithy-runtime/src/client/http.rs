@@ -85,11 +85,11 @@ impl DefaultClientOptions {
 pub(crate) fn default_https_client(options: DefaultClientOptions) -> Option<SharedHttpClient> {
     use aws_smithy_http_client::proxy::ProxyConfig;
     use aws_smithy_http_client::{tls, Builder, ConnectorBuilder};
-    tracing::trace!("creating a new default hyper 1.x client using rustls<aws-lc>");
+    tracing::trace!("creating a new default hyper 1.x client using rustls<ring>");
 
     let client = Builder::new().build_with_connector_fn(move |settings, runtime_components| {
         let mut conn_builder = ConnectorBuilder::default().tls_provider(tls::Provider::Rustls(
-            tls::rustls_provider::CryptoMode::AwsLc,
+            tls::rustls_provider::CryptoMode::Ring,
         ));
 
         conn_builder.set_connector_settings(settings.cloned());
